@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nail Studio | Маникюр и педикюр</title>
+    <style>
+        /* Базовые настройки */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #e8ded9; /* Теплый фон */
+            color: #2d2521;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка */
+        header {
+            padding: 25px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #2d2521;
+            padding-left: 40px;
+            padding-right: 40px;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1.5px;
+        }
+
+        section {
+            padding: 50px 0;
+        }
+
+        h2 {
+            font-size: 34px;
+            color: #2d2521;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 800;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #e8a598;
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        p {
+            font-size: 17px;
+            color: #4a3b32;
+            font-weight: 500;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #e8a598;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 17px;
+            box-shadow: 0 4px 10px rgba(232, 165, 152, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background-color: #d48b7d;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(232, 165, 152, 0.6);
+        }
+
+        /* Карточки */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background: #fdfaf8;
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(45, 37, 33, 0.08);
+            border: 1px solid #d5c8c1;
+        }
+
+        .about-img {
+            width: 300px;
+            height: 300px;
+            background-color: #e8a598;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fdfaf8;
+            padding: 35px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(45, 37, 33, 0.06);
+            transition: all 0.3s ease;
+            border: 1px solid #d5c8c1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(45, 37, 33, 0.12);
+            border-color: #e8a598;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: #2d2521;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .price {
+            font-size: 26px;
+            font-weight: 800;
+            color: #d48b7d;
+            margin-top: 20px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background: #fdfaf8;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(45, 37, 33, 0.06);
+            font-style: italic;
+            font-size: 16px;
+            position: relative;
+            border-left: 5px solid #e8a598;
+            border-top: 1px solid #d5c8c1;
+            border-right: 1px solid #d5c8c1;
+            border-bottom: 1px solid #d5c8c1;
+        }
+
+        .review-card::before {
+            content: "“";
+            font-size: 80px;
+            color: #e8a598;
+            position: absolute;
+            top: 0px;
+            left: 15px;
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        .author {
+            margin-top: 20px;
+            font-weight: 800;
+            font-style: normal;
+            color: #2d2521;
+            text-align: right;
+            font-size: 15px;
+            text-transform: uppercase;
+        }
+
+        /* Форма */
+        .contact-form {
+            background: #fdfaf8;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(45, 37, 33, 0.1);
+            border-top: 6px solid #2d2521;
+            border-left: 1px solid #d5c8c1;
+            border-right: 1px solid #d5c8c1;
+            border-bottom: 1px solid #d5c8c1;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d2521;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #d5c8c1;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+            background-color: #f3ebe8;
+            font-weight: 600;
+            color: #2d2521;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            border-color: #e8a598;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(232, 165, 152, 0.15);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 15px;
+            background-color: #e8a598;
+            color: white;
+            padding: 18px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(232, 165, 152, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background-color: #d48b7d;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(232, 165, 152, 0.6);
+        }
+
+        .submit-btn:disabled {
+            background-color: #b5aba8;
+            color: #e8ded9;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* Плашка "Демо-версия" */
+        .demo-notice {
+            text-align: center;
+            background-color: #f3ebe8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 40px;
+            border: 1px dashed #e8a598;
+            color: #2d2521;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #2d2521;
+            color: #a09187;
+            margin-top: 60px;
+            border-radius: 20px 20px 0 0;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px;
+            }
+            .about-img {
+                width: 220px;
+                height: 220px;
+            }
+            header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+                padding: 20px;
+            }
+            h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">Nail Studio</div>
+            <a href="#contact" class="btn">Записаться</a>
+        </header>
+
+        <section id="about">
+            <div class="about-content">
+                <div class="about-img">Фото<br>мастера</div>
+                <div>
+                    <h2>Обо мне</h2>
+                    <p>Привет! Меня зовут Анна, я сертифицированный мастер маникюра с опытом более 5 лет. Работаю только с качественными материалами, стерильным инструментом и с любовью к каждому клиенту. Ваши ногти скажут мне спасибо!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <h2>Услуги и цены</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Маникюр</h3>
+                    <p>Классический, аппаратный или комбинированный.</p>
+                    <div class="price">2 000 ₽</div>
+                </div>
+                <div class="service-card">
+                    <h3>Педикюр</h3>
+                    <p>Аккуратный уход с покрытием гель-лаком.</p>
+                    <div class="price">2 500 ₽</div>
+                </div>
+                <div class="service-card">
+                    <h3>Наращивание</h3>
+                    <p>Любая форма и дизайн на ваш выбор.</p>
+                    <div class="price">3 500 ₽</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews">
+            <h2>Отзывы</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <p>Лучший мастер в городе! Всегда аккуратно, быстро и очень красиво. Хожу только к Анне!</p>
+                    <div class="author">— Екатерина</div>
+                </div>
+                <div class="review-card">
+                    <p>Очень уютная студия и приятная атмосфера. Покрытие держится уже третью неделю, как новое.</p>
+                    <div class="author">— Мария</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Записаться на маникюр</h2>
+            <!-- Добавили демо-плашку прямо над формой -->
+            <div class="demo-notice">
+                ⚠️ Это демонстрационный проект для портфолио. Форма не отправляет реальные данные.
+            </div>
+            
+            <form class="contact-form" id="bookingForm" onsubmit="event.preventDefault(); alert('Спасибо! Это демо-версия. Я свяжусь с вами в ближайшее время.');" style="margin-top: 20px;">
+                <div class="form-group">
+                    <label>Ваше имя</label>
+                    <input type="text" id="nameInput" placeholder="Введите имя" required oninput="checkForm()">
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="phoneInput" placeholder="+7 (999) 000-00-00" required oninput="checkForm()">
+                </div>
+                <!-- Новое поле для выбора времени -->
+                <div class="form-group">
+                    <label>Желаемая дата и время</label>
+                    <input type="datetime-local" id="dateInput" required oninput="checkForm()">
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn" disabled>Отправить заявку</button>
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        &copy; 2026 Nail Studio. Все права защищены.
+    </footer>
+
+    <script>
+        function checkForm() {
+            const nameInput = document.getElementById('nameInput');
+            const phoneInput = document.getElementById('phoneInput');
+            const dateInput = document.getElementById('dateInput');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Проверяем, что все три поля не пустые
+            if (nameInput.value.trim() !== '' && 
+                phoneInput.value.trim() !== '' && 
+                dateInput.value.trim() !== '') {
+                submitBtn.disabled = false; 
+            } else {
+                submitBtn.disabled = true; 
+            }
+        }
+    </script>
+</body>
+</html>
